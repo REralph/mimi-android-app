@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.VIBRATE" />
+    <!-- Ask Mimi: lets the user talk to the app. The sound is heard by the phone's speech recogniser (Google's), not by code of this app; the permission is asked for the first
+         time the microphone button is pressed. -->
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <!-- Desktop link: lets the app listen for the desktop app on the home Wi-Fi (in the background
+         too, through a foreground service the user can switch off). The app makes no outgoing
+         internet connections. -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
+    <!-- Brings Desktop link back after a restart or an app update (only if it is switched on). -->
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <!-- Keeps the Wi-Fi from sleeping while Desktop link is on; lets the user exempt the app from
+         battery optimisation so Android doesn't pause the link with the screen off. -->
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
+    <!-- Lets the phone notice when it joins or changes a Wi-Fi network, so it can tell the desktop app "I'm here" at once (and every ~15 minutes). -->
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+
+    <!-- Work times on the Calendar: reads the shift start/end times the user's own Fourth Better app
+         shares. Fourth Better defines this as a signature permission, so it is granted only because
+         both apps are signed with the same key, and nothing else on the phone can read that schedule. -->
+    <uses-permission android:name="com.fourthbetter.permission.READ_SHIFTS" />
+    <queries>
+        <provider android:authorities="com.fourthbetter.shifts" />
+        <!-- Ask Mimi: so the app can find the phone's speech recogniser and text-to-speech engine. -->
+        <intent>
+            <action android:name="android.speech.RecognitionService" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.TTS_SERVICE" />
+        </intent>
+    </queries>
+
+    <application
+        android:name=".CalendarApp"
+        android:allowBackup="true"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.A2">
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:configChanges="orientation|screenSize|screenLayout|keyboardHidden"
+            android:theme="@style/Theme.A2">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <!-- The "Ask Mimi" shortcut on a long-press of the app icon. -->
+            <meta-data android:name="android.app.shortcuts" android:resource="@xml/shortcuts" />
+        </activity>
+
+        <!-- A second icon, "Ask Mimi", that opens the app on the Ask Mimi page already listening. Because it has its own name, the phone's voice assistant can open it:
+             "Hey Google, open Ask Mimi". It is the same activity as the main icon (the code tells them apart by the alias's name). -->
+        <activity-alias
+            android:name=".AskMimiAlias"
+            android:enabled="true"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher"
+            android:label="@string/ask_mimi"
+            android:roundIcon="@mipmap/ic_launcher_round"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <!-- Handles taps on the daily habit notification's emoji quick-action buttons — only ever
+             invoked by this app's own PendingIntents, never by other apps. -->
+        <receiver
+            android:name=".reminder.HabitQuickLogReceiver"
+            android:exported="false" />
+
+        <!-- Desktop link kept available in the background (see DesktopLinkService). -->
+        <service
+            android:name=".link.DesktopLinkService"
+            android:exported="false"
+            android:foregroundServiceType="specialUse">
+            <property
+                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="Listens on the home Wi-Fi so the user's own a2 desktop app can sync with this phone" />
+        </service>
+
+        <!-- Have Google Play services fetch the QR scanner in the background when the app is installed, so scanning works the first time. -->
+        <meta-data
+            android:name="com.google.mlkit.vision.DEPENDENCIES"
+            android:value="barcode_ui" />
+
+        <receiver
+            android:name=".link.DesktopLinkBootReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+            </intent-filter>
+        </receiver>
+
+        <!-- Woken by Android itself when the phone joins a Wi-Fi network (see LinkWifiTrigger): asks for a check-in with the desktop app. Only this app can send to it. -->
+        <receiver
+            android:name=".link.LinkWifiReceiver"
+            android:exported="false" />
+    </application>
+
+</manifest>

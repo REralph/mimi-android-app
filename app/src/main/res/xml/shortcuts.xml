@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The long-press menu of the app icon: "Ask Mimi" opens the app on the Ask Mimi page already listening. -->
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:enabled="true"
+        android:icon="@mipmap/ic_launcher"
+        android:shortcutId="ask_mimi"
+        android:shortcutLongLabel="@string/ask_mimi_long"
+        android:shortcutShortLabel="@string/ask_mimi">
+        <intent
+            android:action="com.example.a2.action.ASK_MIMI"
+            android:targetClass="com.example.a2.MainActivity"
+            android:targetPackage="com.example.a2" />
+    </shortcut>
+</shortcuts>

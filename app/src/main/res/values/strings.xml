@@ -1,0 +1,6 @@
+<resources>
+    <string name="app_name">Mimi</string>
+    <!-- The second launcher icon and the long-press shortcut that open the app already listening (see AndroidManifest and voice/). -->
+    <string name="ask_mimi">Ask Mimi</string>
+    <string name="ask_mimi_long">Ask Mimi — talk to the app</string>
+</resources>
