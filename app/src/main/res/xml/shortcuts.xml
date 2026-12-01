@@ -10,6 +10,6 @@
         <intent
             android:action="com.example.a2.action.ASK_MIMI"
             android:targetClass="com.example.a2.MainActivity"
-            android:targetPackage="com.example.a2" />
+            android:targetPackage="io.github.reralph.mimi" />
     </shortcut>
 </shortcuts>

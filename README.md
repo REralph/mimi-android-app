@@ -20,6 +20,15 @@ On the phone, Mimi keeps:
   card that turns each day into points.
 - **Ask Mimi**, an in-app voice assistant for quick questions and ticks (what's left today, the next day off).
 
+## Try it (Android 7.0 or newer)
+
+1. On the phone, download `Mimi-android-1.1.apk` from the [latest release](https://github.com/REralph/mimi-android-app/releases/latest).
+2. Open it, and allow your browser or files app to install apps when Android asks.
+
+It is a development build rather than a Play Store release, so Android or Play Protect may warn before
+installing. Mimi starts with no data; the [desktop app](https://github.com/REralph/mimi-desktop) can pair with
+it over home Wi-Fi.
+
 ## Highlights
 
 - **Phone ↔ PC sync with its own secure protocol.** The phone serves a small HTTP API on the home network.
